@@ -18,7 +18,10 @@ module "airbyte" {
   client_id     = var.airbyte_enabled ? module.infrastructure_secrets.map.AIRBYTE-CLIENT-ID : null
   client_secret = var.airbyte_enabled ? module.infrastructure_secrets.map.AIRBYTE-CLIENT-SECRET : null
   repl_password = var.airbyte_enabled ? module.infrastructure_secrets.map.AIRBYTE-REPLICATION-PASSWORD : null
-  gcp_bq_sa     = var.airbyte_enabled ? module.infrastructure_secrets.map.AIRBYTE-BQ-SA : null
+
+  # Each environment, and each review app, grants its own service account
+  gcp_bq_sa         = try(module.dfe_analytics[0].service_account_email, null)
+  gcp_bq_sa_enabled = var.enable_dfe_analytics_federated_auth
 
   server_url        = local.airbyte_server_url
   connection_status = var.connection_status
@@ -73,6 +76,8 @@ locals {
   } : {}
 
   airbyte_secrets = var.airbyte_enabled ? {
+    AIRBYTE_CLIENT_ID     = module.infrastructure_secrets.map.AIRBYTE-CLIENT-ID
+    AIRBYTE_CLIENT_SECRET = module.infrastructure_secrets.map.AIRBYTE-CLIENT-SECRET
     AIRBYTE_CONFIGURATION = jsonencode({
       SOURCE_ID      = module.airbyte[0].airbyte_source_id
       DESTINATION_ID = module.airbyte[0].airbyte_destination_id
