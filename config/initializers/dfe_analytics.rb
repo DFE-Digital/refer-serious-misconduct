@@ -9,4 +9,8 @@ DfE::Analytics.configure do |config|
       ENV.fetch("BIGQUERY_DISABLE", disabled_by_default.to_s) != "true"
     end
   config.azure_federated_auth = ENV.include? "GOOGLE_CLOUD_CREDENTIALS"
+
+  # Lets the policy tag job tag hidden PII columns in the Airbyte dataset.
+  # Terraform sets BIGQUERY_AIRBYTE_DATASET only where Airbyte runs.
+  config.airbyte_enabled = ENV["BIGQUERY_AIRBYTE_DATASET"].present?
 end
