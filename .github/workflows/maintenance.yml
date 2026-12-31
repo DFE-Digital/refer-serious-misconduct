@@ -15,8 +15,8 @@ on:
         required: true
         type: choice
         options:
-        - enable
-        - disable
+          - enable
+          - disable
       temp_route:
         description: "Create a temporary maintenance route for testing"
         required: true
@@ -39,18 +39,18 @@ jobs:
       packages: write
 
     steps:
-    - name: Checkout
-      uses: actions/checkout@v7
+      - name: Checkout
+        uses: actions/checkout@v7
 
-    - name: Enable or disable maintenance mode
-      uses: DFE-Digital/github-actions/maintenance@master
-      with:
-        azure-client-id: ${{ secrets.AZURE_CLIENT_ID }}
-        azure-subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
-        azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
-        environment: ${{ inputs.environment }}
-        mode: ${{ inputs.mode }}
-        docker-repository: ghcr.io/dfe-digital/refer-serious-misconduct-maintenance
-        github-token: ${{ secrets.GITHUB_TOKEN }}
-        temp-route: ${{ inputs.mode == 'enable' && inputs.temp_route || false }}
-        stop-service: ${{ inputs.mode == 'enable' && inputs.stop_service || false }}
+      - name: Enable or disable maintenance mode
+        uses: DFE-Digital/github-actions/maintenance@master
+        with:
+          azure-client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          azure-subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          environment: ${{ inputs.environment }}
+          mode: ${{ inputs.mode }}
+          docker-repository: ghcr.io/dfe-digital/refer-serious-misconduct-maintenance
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          temp-route: ${{ inputs.mode == 'enable' && inputs.temp_route || false }}
+          stop-service: ${{ inputs.mode == 'enable' && inputs.stop_service || false }}
